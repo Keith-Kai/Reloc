@@ -49,6 +49,15 @@
 "settings.dynamic_island.on_hint" = "背景執行時在動態島 / 狀態列顯示藍色定位提示";
 "settings.dynamic_island.off_ready" = "已隱藏動態島提示（靜默背景定位執行中）";
 "settings.dynamic_island.off_need_always" = "需將定位權限設為「永遠」才能徹底隱藏動態島提示";
+"settings.live_activity.title" = "動態島狀態顯示（Live Activity）";
+"settings.live_activity.hint" = "定位生效中顯示綠色，已失效顯示紅色；鎖定畫面也會顯示。";
+"live_activity.status.effective" = "生效中";
+"live_activity.status.connecting" = "連接中…已失效";
+"live_activity.status.waiting_subscription" = "等待訂閱…已失效";
+"live_activity.status.injecting" = "注入中待鎖定…已失效";
+"live_activity.status.stale" = "狀態過期 · 已失效";
+"live_activity.short.effective" = "生效";
+"live_activity.short.ineffective" = "已失效";
 "settings.background_mode.title" = "背景執行模式";
 "settings.background_mode.always" = "原生定位保活已就緒（無音訊佔用）";
 "settings.background_mode.upgrade_hint" = "建議將定位權限設為「永遠」以提升鎖定螢幕長時穩定性";

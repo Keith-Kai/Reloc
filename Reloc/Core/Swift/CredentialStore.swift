@@ -296,6 +296,7 @@ public final class CredentialStore {
         static let gcj02Correction = "reloc.gcj02Correction"
         static let microJitter = "reloc.microJitter"
         static let backgroundLocationIndicator = "reloc.backgroundLocationIndicator"
+        static let liveActivityStatus = "reloc.liveActivityStatus"
         static let appearance = "reloc.appearance"
         static let language = L10n.languageDefaultsKey
         static let mapStyle = "reloc.mapStyle"
@@ -352,6 +353,15 @@ public final class CredentialStore {
             return defaults.bool(forKey: Keys.backgroundLocationIndicator)
         }
         set { defaults.set(newValue, forKey: Keys.backgroundLocationIndicator) }
+    }
+
+    /// Dynamic Island / lock screen Live Activity status display. Default on.
+    public var liveActivityStatusEnabled: Bool {
+        get {
+            if defaults.object(forKey: Keys.liveActivityStatus) == nil { return true }
+            return defaults.bool(forKey: Keys.liveActivityStatus)
+        }
+        set { defaults.set(newValue, forKey: Keys.liveActivityStatus) }
     }
 
     public var appearanceMode: AppAppearanceMode {

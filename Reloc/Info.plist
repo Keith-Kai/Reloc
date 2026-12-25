@@ -59,6 +59,10 @@
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
+	<true/>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Used during location injection to keep Reloc active in the background and prevent system suspension from dropping the simulated location.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

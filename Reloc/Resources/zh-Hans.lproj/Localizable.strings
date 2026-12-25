@@ -49,6 +49,15 @@
 "settings.dynamic_island.on_hint" = "后台运行时在灵动岛 / 状态栏显示蓝色定位提示";
 "settings.dynamic_island.off_ready" = "已关闭灵动岛提示（静默后台定位运行）";
 "settings.dynamic_island.off_need_always" = "需将定位权限设为「始终」才能彻底隐藏灵动岛提示";
+"settings.live_activity.title" = "灵动岛状态显示（Live Activity）";
+"settings.live_activity.hint" = "定位生效中显示绿色，已失效显示红色；锁屏也会显示。";
+"live_activity.status.effective" = "生效中";
+"live_activity.status.connecting" = "连接中…已失效";
+"live_activity.status.waiting_subscription" = "等待订阅…已失效";
+"live_activity.status.injecting" = "注入中待锁定…已失效";
+"live_activity.status.stale" = "状态过期 · 已失效";
+"live_activity.short.effective" = "生效";
+"live_activity.short.ineffective" = "已失效";
 "settings.background_mode.title" = "后台运行方式";
 "settings.background_mode.always" = "原生定位保活已就绪（无音频占用）";
 "settings.background_mode.upgrade_hint" = "建议将定位权限设为「始终」以提升锁屏长时稳定性";

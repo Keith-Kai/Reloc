@@ -50,6 +50,14 @@ public final class RelocViewModel: ObservableObject {
             keepAlive.setBackgroundIndicatorEnabled(backgroundLocationIndicatorEnabled)
         }
     }
+    /// Dynamic Island / lock screen Live Activity status (green = effective,
+    /// yellow = not effective). Independent of the system blue pill above.
+    @Published public var liveActivityStatusEnabled: Bool {
+        didSet {
+            store.liveActivityStatusEnabled = liveActivityStatusEnabled
+            syncLiveActivity()
+        }
+    }
     @Published public var appearanceMode: AppAppearanceMode {
         didSet { store.appearanceMode = appearanceMode }
     }
@@ -60,6 +68,7 @@ public final class RelocViewModel: ObservableObject {
             if !isCurrentInspectedFavorite {
                 reverseGeocode(wgsLocation: inspectedLocation)
             }
+            syncLiveActivity()
         }
     }
 
@@ -251,8 +260,12 @@ public final class RelocViewModel: ObservableObject {
     @Published public var isResolvingAltitude = false
 
     // MARK: - Session & Diagnostics
-    @Published public var snapshot = SessionSnapshot()
-    @Published public var injectionPhase: InjectionPhase = .idle
+    @Published public var snapshot = SessionSnapshot() {
+        didSet { syncLiveActivity() }
+    }
+    @Published public var injectionPhase: InjectionPhase = .idle {
+        didSet { syncLiveActivity() }
+    }
     @Published public var isAccessoryLocationConfirmed = false
     @Published public var needsLocationServiceRefresh = false
     @Published public var isLocationRefreshGuideActive = false
@@ -373,6 +386,7 @@ public final class RelocViewModel: ObservableObject {
         self.gcj02CorrectionEnabled = store.gcj02CorrectionEnabled
         self.microJitterEnabled = store.microJitterEnabled
         self.backgroundLocationIndicatorEnabled = store.backgroundLocationIndicatorEnabled
+        self.liveActivityStatusEnabled = store.liveActivityStatusEnabled
         self.appearanceMode = store.appearanceMode
         self.appLanguage = store.appLanguage
         self.mapStyle = store.mapStyle
@@ -2801,6 +2815,60 @@ public final class RelocViewModel: ObservableObject {
         } else {
             injectionPhase = .connecting
         }
+    }
+
+    // MARK: - Live Activity (Dynamic Island status)
+
+    /// Pushes the current injection phase to the Live Activity manager.
+    /// Called on every `snapshot` / `injectionPhase` change and when the
+    /// settings toggle flips; the manager de-duplicates identical states.
+    public func syncLiveActivity() {
+        guard #available(iOS 16.1, *) else { return }
+        LiveActivityManager.shared.sync(desiredState: liveActivityDesiredState())
+    }
+
+    /// Foreground hook (`scenePhase == .active`): a Live Activity can only
+    /// be started in the foreground, so a session begun in the background
+    /// (e.g. via Shortcuts/App Intents) gets its island here.
+    public func handleAppBecameActiveForLiveActivity() {
+        guard #available(iOS 16.1, *) else { return }
+        LiveActivityManager.shared.retryPendingStart(
+            desiredState: liveActivityDesiredState()
+        )
+    }
+
+    @available(iOS 16.1, *)
+    private func liveActivityDesiredState() -> RelocActivityAttributes.ContentState? {
+        guard liveActivityStatusEnabled, snapshot.isRunning else { return nil }
+        let statusKey: String
+        let isEffective: Bool
+        switch injectionPhase {
+        case .idle:
+            return nil
+        case .connecting:
+            statusKey = "live_activity.status.connecting"
+            isEffective = false
+        case .waitingSubscription:
+            statusKey = "live_activity.status.waiting_subscription"
+            isEffective = false
+        case .injectingPendingLock:
+            statusKey = "live_activity.status.injecting"
+            isEffective = false
+        case .activeConfirmed:
+            statusKey = "live_activity.status.effective"
+            isEffective = true
+        }
+        return RelocActivityAttributes.ContentState(
+            isEffective: isEffective,
+            statusText: L10n.tr(statusKey),
+            shortText: L10n.tr(
+                isEffective
+                    ? "live_activity.short.effective"
+                    : "live_activity.short.ineffective"
+            ),
+            staleText: L10n.tr("live_activity.status.stale"),
+            updatedAt: Date()
+        )
     }
 
     /// Launches a floating PiP countdown guide and jumps straight to iOS Location Services Settings

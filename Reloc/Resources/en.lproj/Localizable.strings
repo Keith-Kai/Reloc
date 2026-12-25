@@ -49,6 +49,15 @@
 "settings.dynamic_island.on_hint" = "Shows blue location pill in Dynamic Island / status bar";
 "settings.dynamic_island.off_ready" = "Hidden (silent background location active)";
 "settings.dynamic_island.off_need_always" = "Requires Location permission set to \"Always\" to hide";
+"settings.live_activity.title" = "Dynamic Island Status (Live Activity)";
+"settings.live_activity.hint" = "Green when location is effective, red when not. Also shown on the lock screen.";
+"live_activity.status.effective" = "Effective";
+"live_activity.status.connecting" = "Connecting… not effective yet";
+"live_activity.status.waiting_subscription" = "Waiting for subscription… not effective yet";
+"live_activity.status.injecting" = "Injecting… waiting for lock, not effective yet";
+"live_activity.status.stale" = "Status stale · not effective";
+"live_activity.short.effective" = "Active";
+"live_activity.short.ineffective" = "Inactive";
 "settings.background_mode.title" = "Background Mode";
 "settings.background_mode.always" = "Native Location Keep-Alive (No Audio)";
 "settings.background_mode.upgrade_hint" = "Set Location permission to \"Always\" for best long-run stability";

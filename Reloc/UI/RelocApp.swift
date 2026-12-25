@@ -59,6 +59,10 @@ struct ContentView: View {
         .relocOnChange(of: scenePhase) { phase in
             if phase == .active {
                 viewModel.processPendingInboxFiles()
+                // Live Activities can only start in the foreground; if the
+                // session began in the background (Shortcuts/App Intents),
+                // start the island now.
+                viewModel.handleAppBecameActiveForLiveActivity()
             }
         }
         .alert(L10n.tr("common.alert.title"), isPresented: Binding(

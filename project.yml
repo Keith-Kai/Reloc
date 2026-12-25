@@ -30,6 +30,7 @@ targets:
     sources:
       - path: Reloc/Core
       - path: Reloc/UI
+      - path: Reloc/Shared
       - path: Reloc/Resources
         excludes:
           - "MFi"
@@ -47,6 +48,8 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         UIFileSharingEnabled: false
         UIApplicationSupportsIndirectInputEvents: true
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         UISupportedInterfaceOrientations:
@@ -96,9 +99,56 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
     dependencies:
+      - target: RelocLiveActivity
+        embed: true
+      - sdk: ActivityKit.framework
       - sdk: Security.framework
       - sdk: MapKit.framework
       - sdk: CoreLocation.framework
       - sdk: AVFoundation.framework
       - sdk: AVKit.framework
       - sdk: AppIntents.framework
+
+  RelocLiveActivity:
+    type: app-extension
+    platform: iOS
+    deploymentTarget:
+      iOS: "16.2"
+    sources:
+      - path: RelocLiveActivity
+        excludes:
+          - "Info.plist"
+      - path: Reloc/Shared
+    info:
+      path: RelocLiveActivity/Info.plist
+      properties:
+        CFBundleDisplayName: Reloc
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.reloc.ios.liveactivity
+        INFOPLIST_FILE: RelocLiveActivity/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        APPLICATION_EXTENSION_API_ONLY: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "16.2"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0.7"
+        CURRENT_PROJECT_VERSION: "8"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: ActivityKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: WidgetKit.framework
+
+schemes:
+  Reloc:
+    build:
+      targets:
+        Reloc: all
+        RelocLiveActivity: all
+    run:
+      config: Debug
+    archive:
+      config: Release

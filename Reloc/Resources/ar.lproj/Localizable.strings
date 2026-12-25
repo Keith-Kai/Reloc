@@ -49,6 +49,15 @@
 "settings.dynamic_island.on_hint" = "يعرض شريط الموقع الأزرق في الجزيرة الديناميكية / شريط الحالة";
 "settings.dynamic_island.off_ready" = "مخفي (موقع الخلفية الصامت نشط)";
 "settings.dynamic_island.off_need_always" = "يتطلب ضبط صلاحية الموقع على \"دائمًا\" للإخفاء";
+"settings.live_activity.title" = "حالة الجزيرة الديناميكية (Live Activity)";
+"settings.live_activity.hint" = "أخضر عندما يكون الموقع فعّالًا، وأصفر عندما لا يكون. يظهر أيضًا على شاشة القفل.";
+"live_activity.status.effective" = "الموقع فعّال";
+"live_activity.status.connecting" = "جارٍ الاتصال… الموقع غير فعّال بعد";
+"live_activity.status.waiting_subscription" = "بانتظار الاشتراك… غير فعّال بعد";
+"live_activity.status.injecting" = "جارٍ الحقن بانتظار القفل… غير فعّال بعد";
+"live_activity.status.stale" = "انتهت صلاحية الحالة · غير فعّال";
+"live_activity.short.effective" = "فعّال";
+"live_activity.short.ineffective" = "غير فعّال";
 "settings.background_mode.title" = "وضع الخلفية";
 "settings.background_mode.always" = "الموقع الأصلي النشط (بدون صوت)";
 "settings.background_mode.upgrade_hint" = "اضبط صلاحية الموقع على \"دائمًا\" لأفضل استقرار طويل الأمد";

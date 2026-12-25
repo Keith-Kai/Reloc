@@ -78,6 +78,19 @@ struct ConfigurationView: View {
                         }
                     }
 
+                    Toggle(isOn: $viewModel.liveActivityStatusEnabled) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L10n.tr("settings.live_activity.title"))
+                                Text(L10n.tr("settings.live_activity.hint"))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            SettingsIconBadge(systemName: "waveform.path.ecg.rectangle", color: .green)
+                        }
+                    }
+
                     Picker(selection: $viewModel.refreshCountdownPreset) {
                         ForEach(RefreshCountdownPreset.allCases) { preset in
                             Text(preset.title).tag(preset)

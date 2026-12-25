@@ -49,6 +49,15 @@
 "settings.dynamic_island.on_hint" = "バックグラウンド時にDynamic Island／ステータスバーへ表示";
 "settings.dynamic_island.off_ready" = "非表示（サイレントバックグラウンド位置情報で動作）";
 "settings.dynamic_island.off_need_always" = "完全に非表示にするには位置情報権限を「常に」にしてください";
+"settings.live_activity.title" = "Dynamic Island ステータス（Live Activity）";
+"settings.live_activity.hint" = "位置情報が有効なとき緑、無効なとき黄色で表示。ロック画面にも表示されます。";
+"live_activity.status.effective" = "位置情報 有効";
+"live_activity.status.connecting" = "接続中…まだ有効ではありません";
+"live_activity.status.waiting_subscription" = "購読待ち…まだ有効ではありません";
+"live_activity.status.injecting" = "注入中・ロック待ち…まだ有効ではありません";
+"live_activity.status.stale" = "ステータス期限切れ・無効";
+"live_activity.short.effective" = "有効";
+"live_activity.short.ineffective" = "無効";
 "settings.background_mode.title" = "バックグラウンド動作";
 "settings.background_mode.always" = "ネイティブ位置情報キープアライブ（音声なし）";
 "settings.background_mode.upgrade_hint" = "長時間安定動作のため、位置情報権限を「常に」に設定してください";

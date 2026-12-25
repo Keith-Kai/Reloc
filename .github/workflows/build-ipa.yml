@@ -1,0 +1,74 @@
+name: Build unsigned IPA (SideStore)
+
+# Builds an UNSIGNED Reloc.ipa (main app + embedded RelocLiveActivity
+# widget extension) that can be signed on-device with SideStore/AltStore.
+# No certificates or secrets are needed: signing happens in SideStore
+# with your own Apple ID.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "Reloc/**"
+      - "RelocLiveActivity/**"
+      - "project.yml"
+      - ".github/workflows/build-ipa.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      # project.yml is the source of truth. The checked-in
+      # Reloc.xcodeproj does not contain the Live Activity extension
+      # until this step regenerates it.
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned app (with embedded extension)
+        run: |
+          xcodebuild \
+            -project Reloc.xcodeproj \
+            -scheme Reloc \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Verify Live Activity extension is embedded
+        run: |
+          APP="build/Build/Products/Release-iphoneos/Reloc.app"
+          ls -la "$APP"
+          ls -la "$APP/PlugIns"
+          test -d "$APP/PlugIns/RelocLiveActivity.appex"
+
+      - name: Package unsigned IPA
+        run: |
+          APP="build/Build/Products/Release-iphoneos/Reloc.app"
+          rm -rf Payload Reloc-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry Reloc-unsigned.ipa Payload
+          ls -lh Reloc-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reloc-unsigned-ipa
+          path: Reloc-unsigned.ipa
+          if-no-files-found: error

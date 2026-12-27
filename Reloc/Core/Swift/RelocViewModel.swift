@@ -3032,9 +3032,13 @@ public final class RelocViewModel: ObservableObject {
     }
 
     public func openLocationServicesSettings() {
+        // iOS blocks third-party apps from deep-linking into Settings
+        // sub-pages; route through the user's "Reloc定位" shortcut, which
+        // opens prefs:root=Privacy&path=LOCATION with system privileges.
+        let shortcutName = "Reloc定位".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "Reloc定位"
         let candidates = [
+            "shortcuts://run-shortcut?name=\(shortcutName)",
             "prefs:root=Privacy&path=LOCATION",
-            "App-Prefs:root=Privacy&path=LOCATION",
             UIApplication.openSettingsURLString,
         ]
         openFirstSupportedURL(candidates)

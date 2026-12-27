@@ -3033,8 +3033,8 @@ public final class RelocViewModel: ObservableObject {
 
     public func openLocationServicesSettings() {
         let candidates = [
-            "App-Prefs:root=Privacy&path=LOCATION",
             "prefs:root=Privacy&path=LOCATION",
+            "App-Prefs:root=Privacy&path=LOCATION",
             UIApplication.openSettingsURLString,
         ]
         openFirstSupportedURL(candidates)
